@@ -1,0 +1,103 @@
+/* style.css */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #f5f5f3;
+  color: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.app { width: 100%; max-width: 600px; }
+
+.header { margin-bottom: 1.5rem; }
+.header h1 { font-size: 22px; font-weight: 500; }
+.header p { font-size: 14px; color: #666; margin-top: 2px; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e0e0de;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 1px solid #d0d0ce;
+  border-radius: 8px;
+  background: #fafaf8;
+  outline: none;
+}
+
+textarea:focus { border-color: #999; }
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1px solid #d0d0ce;
+  border-radius: 8px;
+  background: #fafaf8;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+button {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover { background: #f0f0ee; }
+button:active { transform: scale(0.98); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.output-card {
+  background: #fff;
+  border: 1px solid #e0e0de;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.output-area {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f3;
+}
+
+.output-area img { width: 100%; height: auto; display: block; }
+.placeholder { font-size: 14px; color: #999; }

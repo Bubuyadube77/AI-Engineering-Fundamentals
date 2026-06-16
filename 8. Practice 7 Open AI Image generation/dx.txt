@@ -1,0 +1,47 @@
+import OpenAI from 'openai'
+
+const apiKey = import.meta.env.VITE_OPENAI_API_KEY
+ 
+console.log("Key loaded:", apiKey ? "YES" : "NO")
+
+const outputImg = document.getElementById('output-img')
+
+const openai = new OpenAI ({
+    apiKey: process.env.OPENAI_API_KEY,
+    dangerouslyAllowBrowser: true    
+})
+
+document.getElementById('submit-btn').addEventListener("click", ()=>{
+    const prompt =document.getElementById('instruction').value
+    generateImage(prompt)
+})
+
+async function generateImage(prompt) {
+    const style = document.getElementById('style-select').value
+    const size = document.getElementById('size-select').value
+    const btn = document.getElementById('submit-btn')
+    btn.disabled = true
+    btn.textContent = 'Generating...'
+    outputImg.innerHTML = `<p class="placeholder">Working on it...</p>`
+    
+    try {
+        const response = await openai.images.generate({
+            model: 'dall-e-3', //default dall-e-3
+            prompt: prompt,
+            n: 1, //default 1 for dall-e-3
+            size,
+            style, //vivid or natural
+            response_format: 'b64_json' //default url
+        })
+        console.log(response)
+        outputImg.innerHTML = `<img src="data:image/png;base64,${response.data[0].b64_json}" ...>`
+    } catch (err) {
+        outputImg.innerHTML = `<p class="placeholder" style="color:red">Error: ${err.message}</p>`
+    } finally {
+        btn.disabled = false
+        btn.textContent = 'Generate image'
+    }
+}
+
+
+//console.log(response.choices[0].message.content)
